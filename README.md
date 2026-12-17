@@ -7,6 +7,9 @@ This project analyzes the financial development and employment trends of leading
 
 The goal is to transform raw data into an analytical Star Schema using Snowflake and dbt.
 
+
+
+
 ### 2. Business Problem and Questions
 **Main Business Question:**
 
@@ -17,6 +20,9 @@ How do leading AI companies differ in terms of funding, revenue development, and
 - Which AI companies receive the highest investments?
 - How does reported revenue change over time?
 - How do employee numbers change over time, and how large is the employee growth rate (%) between consecutive reports?
+
+
+
 
 ### 3. Data Source
 Provider: Epoch AI  
@@ -36,6 +42,9 @@ Four CSV files were used:
 
 The dataset contains information about selected AI companies, their investments, revenue reports and employee numbers.
 
+
+
+
 ### 4. Data Loading
 The CSV files were imported into Snowflake using:
 
@@ -48,6 +57,9 @@ Warehouse: `COMPUTE_WH`
 The original data values were preserved. Column names were standardized for SQL processing.
 
 All four RAW tables were successfully loaded.
+
+
+
 
 ### 5. Exploratory Data Analysis (EDA)
 Data quality was checked using SQL.
@@ -72,6 +84,9 @@ The checks included:
 
 The detailed results are documented in: `02_CHECK_RAW_DATA.sql`
 
+
+
+
 ### 6. ELT Process and dbt Models
 The project follows this process:
 
@@ -90,7 +105,7 @@ They are created as views in schema `RAW_01_STAGING`.
 
 **MARTS:** Contains the final analytical Star Schema as tables in schema `RAW_03_MARTS`.
 
-![dbt_DAG](docs/images/dbt_dag.jpeg)
+
 
 
 ### 7. Star Schema and Granularity
@@ -107,6 +122,10 @@ The Star Schema contains two dimensions and three fact tables.
 - `fct_revenue`: One row per revenue report
 - `fct_staff`: One row per employee report
 
+The dbt DAG below shows how the staging, dimension, fact and snapshot models are built:
+
+![dbt_DAG](docs/images/dbt_dag.jpeg)
+
 Each fact table contains:
 
 - A unique report or funding identifier
@@ -116,7 +135,11 @@ Each fact table contains:
 
 The fact tables connect to the dimensions through `company_key` and `date_key`.
 
+The ERD below shows the source entity model from the RAW layer, which serves as the basis for the Star Schema in `RAW_03_MARTS`:
+
 ![Star_Schema_ERD](docs/images/star_schema_erd.jpeg)
+
+
 
 
 ### 8. Key Performance Indicators (KPIs)
@@ -142,6 +165,10 @@ Formula: `((Current Staff - Previous Staff) / Previous Staff) * 100`
 
 Only comparable full-company reports (`staff_type = 'Full company'`) with non-null `staff_count` are included. The previous headcount is calculated using the SQL `LAG()` window function partitioned by company and ordered by report date.
 
+
+
+
+
 ### 9. Data Quality Tests
 Implemented dbt tests:
 
@@ -162,6 +189,9 @@ In total, there are 21 dbt tests (schema/data tests plus the singular business-r
 
 **Status:** Completed. `dbt build` and `dbt test` run successfully.
 
+
+
+
 ### 10. Seeds and Historical Data
 A small reference table was added as a dbt Seed:
 
@@ -172,6 +202,9 @@ Historical data concept was implemented with a dbt Snapshot:
 - `snap_companies` in schema `SNAPSHOTS` tracks changes in company attributes (`organization`, `company_type`, `product_domain`) using the check strategy.
 
 **Status:** Completed.
+
+
+
 
 ### 11. Snowflake Notebook
 Notebook name: `04_ANALYSIS_AI_COMPANIES`
@@ -190,6 +223,9 @@ Each SQL analysis contains a query, a Snowflake native chart and a short interpr
 ![Python_KPI_Summary](docs/images/python_kpi_summary.png)
 
 
+
+
+
 ### 12. Known Limitations
 - The dataset contains only selected AI companies.
 - Some dates and numeric values are missing.
@@ -199,6 +235,9 @@ Each SQL analysis contains a query, a Snowflake native chart and a short interpr
 - Some future records are projected/reported estimates.
 - A small initial headcount can inflate percentage growth rates due to the base effect, as observed with Mistral AI.
 - The analysis identifies correlations and trends only; it does not establish cause-and-effect relationships (e.g., between funding and hiring, where the relationship may run in either direction or be driven by a third underlying factor).
+
+
+
 
 ### 13. Project Structure
 
@@ -236,6 +275,8 @@ Each SQL analysis contains a query, a Snowflake native chart and a short interpr
 ```
 
 
+
+
 ### 14. Reproducibility and Version Control
 
 The project uses Snowflake and dbt.
@@ -249,6 +290,10 @@ Final validation:
 dbt build
 
 Status: Completed. Models, seeds, snapshots and tests build successfully.
+
+
+
+
 
 ### 15. Tools
 
