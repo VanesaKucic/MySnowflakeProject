@@ -1,0 +1,29 @@
+name: ai_companies_dbt
+version: 1.0.0
+config-version: 2
+profile: ai_companies_dbt
+model-paths:
+  - models
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+snapshot-paths:
+  - snapshots
+models:
+  ai_companies_dbt:
+    01_STAGING:
+      +materialized: view
+      +schema: 01_STAGING
+    02_INTERMEDIATE:
+      +materialized: view
+      +schema: 02_INTERMEDIATE
+    03_MARTS:
+      +materialized: table
+      +schema: 03_MARTS
+
+

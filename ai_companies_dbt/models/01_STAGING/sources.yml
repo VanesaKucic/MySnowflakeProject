@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    database: AI_COMPANIES_PROJECT
+    schema: RAW
+
+    tables:
+      - name: AI_COMPANIES
+      - name: FUNDING_ROUNDS
+      - name: REVENUE_REPORTS
+      - name: STAFF_REPORTS

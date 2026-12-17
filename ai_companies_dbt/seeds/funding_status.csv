@@ -1,0 +1,4 @@
+funding_status,status_description,is_completed
+Closed,Completed funding round,true
+Cancelled,Cancelled funding round,false
+Late discussions,Funding round under discussion,false

@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: dim_company
+    columns:
+      - name: company_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_funding
+    columns:
+      - name: funding_id
+        tests:
+          - unique
+          - not_null
+      - name: company_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+      - name: funding_status
+        tests:
+          - accepted_values:
+              values: ['Closed', 'Cancelled', 'Late discussions']
+
+  - name: fct_revenue
+    columns:
+      - name: revenue_report_id
+        tests:
+          - unique
+          - not_null
+      - name: company_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+
+  - name: fct_staff
+    columns:
+      - name: staff_report_id
+        tests:
+          - unique
+          - not_null
+      - name: company_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+
+seeds:
+  - name: funding_status
+    columns:
+      - name: funding_status
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['Closed', 'Cancelled', 'Late discussions']
