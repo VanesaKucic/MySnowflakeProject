@@ -279,6 +279,8 @@ Each SQL analysis contains a query, a Snowflake native chart and a short interpr
 
 ### 14. Reproducibility and Version Control
 
+The project is fully reproducible and version-controlled, ensuring consistent results from raw data to final analysis.
+
 The project uses Snowflake and dbt.
 
 Source database: AI_COMPANIES_PROJECT
