@@ -61,3 +61,42 @@ SHOW SCHEMAS IN DATABASE AI_COMPANIES_PROJECT;
 
 SELECT *
 FROM AI_COMPANIES_PROJECT.SNAPSHOTS.SNAP_COMPANIES;
+
+
+
+-- Check Google staff records in RAW data
+SELECT
+    company,
+    date,
+    staff_count,
+    type,
+    division_name
+FROM AI_COMPANIES_PROJECT.RAW.STAFF_REPORTS
+WHERE company ILIKE '%Google%'
+   OR company ILIKE '%DeepMind%'
+ORDER BY date;
+
+
+-- Check Google staff records in the fact table
+SELECT
+    c.company_name,
+    d.full_date AS report_date,
+    s.staff_count,
+    s.staff_type,
+    s.division_name
+FROM AI_COMPANIES_PROJECT.RAW_03_MARTS.FCT_STAFF s
+JOIN AI_COMPANIES_PROJECT.RAW_03_MARTS.DIM_COMPANY c
+    ON s.company_key = c.company_key
+JOIN AI_COMPANIES_PROJECT.RAW_03_MARTS.DIM_DATE d
+    ON s.date_key = d.date_key
+WHERE c.company_name = 'Google'
+ORDER BY d.full_date;
+
+/*
+✅ Verification Results
+RAW.STAFF_REPORTS: 11 Google staff reports
+FCT_STAFF: 11 Google staff reports
+Lost records: 0
+
+All Google staff records were successfully preserved during the dbt transformation process.
+*/

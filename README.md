@@ -222,6 +222,20 @@ Each SQL analysis contains a query, a Snowflake native chart and a short interpr
 
 ![Python_KPI_Summary](docs/images/python_kpi_summary.png)
 
+The Python charts show the three main KPIs together:
+
+First, Anthropic (about $230 billion) and OpenAI (about $198 billion) have the most funding by far. xAI and DeepSeek come next, but with much less money.
+
+Second, reported revenue grows very fast for Anthropic (up to about $80 billion) and OpenAI (about $50 billion), especially after 2024. Other companies stay very low on this scale.
+
+Third, Mistral AI has the highest average employee growth (about 900%), followed by xAI (about 260%). DeepSeek, Anthropic, and OpenAI show moderate growth between 65% and 85%.
+
+Most companies in this analysis focus mainly on artificial intelligence. In contrast, Google offers many different products and services. The dataset (Epoch AI) only contains employee numbers for Google DeepMind, which is Google's AI division. Unlike the original Epoch AI analysis, from which the data was obtained, in this analysis Google was not included in the main comparison. Only employee numbers for entire companies (full company) were used. However, Google DeepMind reported 6,000 employees in August 2025.
+
+Limitation: The analysis is based on reported annualized revenue values, completed funding rounds and only full-company staff reports from the Epoch AI dataset. These values may include estimates and different reporting methods. They do not necessarily represent audited annual revenue and all investments in the global AI industry.
+
+
+
 
 
 
@@ -299,9 +313,9 @@ Status: Completed. Models, seeds, snapshots and tests build successfully.
 
 ### 15. Tools
 
-- Snowflake
-- SQL
-- dbt (1.9.4)
-- Git / GitHub
-- Snowflake Notebook
-- Python (pandas, seaborn, matplotlib)
+
+- Data Warehouse / Platform: Snowflake, Snowflake Notebook
+- Transformation: dbt (1.9.4)
+- Languages / Libraries: SQL, Python (pandas, seaborn, matplotlib, Snowpark)
+- Modeling / Documentation: dbdiagram.io
+- Version Control: Git / GitHub
